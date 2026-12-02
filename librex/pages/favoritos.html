@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030816">
+<title>Favoritos — LIBREX</title>
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Compartidos con el resto de LIBREX (no se modifican) -->
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/animaciones.css">
+<link rel="stylesheet" href="../css/dinamica.css">
+<!-- Solo de este módulo -->
+<link rel="stylesheet" href="../css/favoritos.css">
+<link rel="stylesheet" href="../css/accesibilidad.css">
+<script src="../js/preferencias.js"></script>
+</head>
+<body>
+<div class="bg-cosmos"></div><div class="tech-grid"></div>
+<div class="volumetric-lights"><div class="halo-primary"></div><div class="halo-secondary"></div></div>
+<div class="vignette-overlay"></div><canvas id="nexusCanvas"></canvas>
+<div class="cursor-spotlight" id="cursorSpotlight"></div>
+<div class="page-curtain" id="pageCurtain"></div>
+
+<main class="fav-app" id="favApp">
+  <div class="fav-volver"><button type="button" class="fav-btn" id="favVolver">&larr; Volver al inicio</button></div>
+  <header class="fav-top">
+    <div class="fav-heart" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3 5 6.6 5c2 0 3.5 1 5.4 3 1.9-2 3.4-3 5.4-3C21 5 22.8 8.6 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg>
+    </div>
+    <div class="fav-top-txt">
+      <h1>Favoritos</h1>
+      <p>Tus productos guardados, organizados en un solo lugar.</p>
+      <p class="fav-meta" id="favMeta" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <section class="fav-resumen" id="favResumen" aria-label="Resumen"></section>
+
+  <section class="fav-tools" aria-label="Herramientas">
+    <label class="fav-buscar">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="favBuscar" type="search" placeholder="Buscar por nombre, marca, modelo o descripción" autocomplete="off">
+      <button type="button" id="favLimpiar" class="fav-x" aria-label="Limpiar búsqueda" hidden>×</button>
+    </label>
+    <button type="button" class="fav-btn fav-filtros-btn" id="favFiltrosBtn" aria-expanded="false">Filtros</button>
+    <div class="fav-panel" id="favPanel">
+      <div class="fav-chips" id="favFiltros" role="group" aria-label="Filtrar"></div>
+      <div class="fav-controles">
+        <select id="favOrden" aria-label="Ordenar por">
+          <option value="rec">Guardados recientemente</option>
+          <option value="ant">Guardados hace más tiempo</option>
+          <option value="pmen">Precio: menor a mayor</option>
+          <option value="pmay">Precio: mayor a menor</option>
+          <option value="az">Nombre: A-Z</option>
+          <option value="za">Nombre: Z-A</option>
+        </select>
+        <div class="fav-vista" role="group" aria-label="Vista">
+          <button type="button" data-vista="grid" class="is-active" aria-label="Cuadrícula" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+          <button type="button" data-vista="list" aria-label="Lista" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="fav-cats" id="favCats" aria-label="Categorías"></nav>
+
+  <section class="fav-lista" id="favLista" aria-live="polite"></section>
+</main>
+
+<div class="fav-modal" id="favModal" hidden>
+  <div class="fav-dialogo" role="dialog" aria-modal="true" aria-labelledby="favModalT">
+    <h3 id="favModalT">¿Quitar de favoritos?</h3>
+    <p id="favModalP"></p>
+    <div class="fav-modal-pie">
+      <button type="button" class="fav-btn" id="favNo">Cancelar</button>
+      <button type="button" class="fav-btn fav-peligro" id="favSi">Quitar</button>
+    </div>
+  </div>
+</div>
+<div class="fav-toast" id="favToast" role="status"></div>
+
+<script src="../js/fondo-red.js"></script>
+<script src="../js/mercado-datos.js"></script>
+<script src="../js/favoritos.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#030816">
+    <title>Configuración — LIBREX</title>
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/dinamica.css">
+    <link rel="stylesheet" href="../css/accesibilidad.css">
+    <link rel="stylesheet" href="../css/configuracion.css">
+    <script src="../js/preferencias.js"></script>
+</head>
+<body>
+    <div class="bg-cosmos"></div>
+    <div class="tech-grid"></div>
+    <div class="volumetric-lights">
+        <div class="halo-primary"></div>
+        <div class="halo-secondary"></div>
+    </div>
+    <div class="vignette-overlay"></div>
+    <canvas id="nexusCanvas"></canvas>
+    <div class="cursor-spotlight" id="cursorSpotlight"></div>
+    <div class="page-curtain" id="pageCurtain"></div>
+
+    <main class="cfg-app" id="cfgApp">
+        <div class="cfg-volver"><button type="button" class="cfg-btn" id="cfgVolver">&larr; Volver al inicio</button></div>
+        <header class="cfg-top">
+            <div class="cfg-icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+            </div>
+            <div>
+                <h1>Configuración</h1>
+                <p>Administra tu cuenta, tu privacidad, tus avisos y la forma en que usas LIBREX.</p>
+            </div>
+        </header>
+
+        <div class="cfg-cuerpo">
+            <nav class="cfg-nav" id="cfgNav" role="tablist" aria-orientation="vertical" aria-label="Secciones de configuración"></nav>
+            <div class="cfg-contenido">
+                <div id="cfgPanel" role="tabpanel" aria-live="polite"></div>
+                <div class="cfg-barra" id="cfgBarra" role="status" hidden>
+                    <span id="cfgBarraT">Tienes cambios sin guardar.</span>
+                    <div class="cfg-barra-acc">
+                        <button type="button" class="cfg-btn" data-a="descartar">Descartar</button>
+                        <button type="button" class="cfg-btn cfg-prim" id="cfgGuardar" data-a="guardar">Guardar cambios</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <input type="file" id="cfgArchivo" accept="image/jpeg,image/png,image/webp" hidden>
+
+    <div class="cfg-modal" id="cfgModal" role="dialog" aria-modal="true" aria-labelledby="cfgModalT" hidden>
+        <div class="cfg-dialogo">
+            <h3 id="cfgModalT"></h3>
+            <p id="cfgModalP"></p>
+            <div id="cfgModalC"></div>
+            <p class="cfg-err" id="cfgModalE" role="alert"></p>
+            <div class="cfg-modal-pie">
+                <button type="button" class="cfg-btn" id="cfgNo">Cancelar</button>
+                <button type="button" class="cfg-btn cfg-prim" id="cfgSi"></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cfg-toast" id="cfgToast" role="status" aria-live="polite"></div>
+
+    <script src="../js/fondo-red.js"></script>
+    <script src="../js/configuracion.js"></script>
+</body>
+</html>

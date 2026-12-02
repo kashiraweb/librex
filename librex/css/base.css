@@ -1,0 +1,108 @@
+/* LIBREX — base: tokens, reset y capas atmosféricas (reutilizable en todas las pantallas) */
+:root {
+    --navy-deepest: #030816;
+    --navy-mid: #06122d;
+    --navy-surface: #091a3e;
+    --electric-blue: #0066FF;
+    --cyan-glow: #00E5FF;
+    --cyan-soft: #80F3FF;
+    --text-pure: #FFFFFF;
+    --text-muted: rgba(224, 247, 250, 0.88);
+    --font-display: 'Montserrat', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--navy-deepest);
+    color: var(--text-pure);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+}
+
+/* ==========================================================================
+   2. CAPAS ATMOSFÉRICAS, ILUMINACIÓN VOLUMÉTRICA Y VIÑETA
+   ========================================================================== */
+.bg-cosmos {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: 
+        radial-gradient(circle at 50% 42%, rgba(0, 102, 255, 0.22) 0%, rgba(6, 18, 45, 0.58) 46%, rgba(3, 8, 22, 1) 100%),
+        linear-gradient(180deg, var(--navy-deepest) 0%, var(--navy-mid) 52%, #02050f 100%);
+}
+
+/* Cuadrícula tecnológica ambiental con máscara radial */
+.tech-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-size: 64px 64px;
+    background-image: 
+        linear-gradient(to right, rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+    mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, black 18%, transparent 82%);
+    -webkit-mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, black 18%, transparent 82%);
+}
+
+/* Halos volumétricos de profundidad */
+.volumetric-lights {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.halo-primary {
+    width: min(46rem, 85vw);
+    height: min(46rem, 85vw);
+    border-radius: 50%;
+    background: rgba(0, 102, 255, 0.16);
+    filter: blur(130px);
+    animation: ambientBreath 8s ease-in-out infinite;
+}
+
+.halo-secondary {
+    position: absolute;
+    width: min(26rem, 55vw);
+    height: min(26rem, 55vw);
+    transform: translateY(-3rem);
+    border-radius: 50%;
+    background: rgba(0, 229, 255, 0.13);
+    filter: blur(95px);
+    animation: ambientBreath 6s ease-in-out infinite reverse;
+}
+
+/* Viñeta cinematográfica periférica */
+.vignette-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, transparent 52%, rgba(2, 5, 14, 0.72) 100%);
+}
+
+/* Canvas interactivo de red de nodos */
+#nexusCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}

@@ -1,0 +1,87 @@
+/* LIBREX — animaciones, entrada escalonada y responsive */
+@keyframes ambientBreath {
+    0%, 100% { opacity: 0.85; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes floatEmblem {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes flowCircuit {
+    0% { stroke-dashoffset: 302; }
+    100% { stroke-dashoffset: 0; }
+}
+
+@keyframes circuitBlink {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+}
+
+@keyframes subtleOrbit {
+    0% { transform: rotate(-3deg); }
+    100% { transform: rotate(3deg); }
+}
+
+@keyframes flareBreath {
+    0%, 100% { transform: scale(0.92); opacity: 0.82; }
+    50% { transform: scale(1.18); opacity: 1; }
+}
+
+@keyframes pingDot {
+    0% { transform: scale(1); opacity: 0.85; }
+    75%, 100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes digitalShockwave {
+    0% {
+        transform: scale(0.92);
+        opacity: 0.92;
+    }
+    100% {
+        transform: scale(2.35);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeUpIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal-1 { animation: fadeUpIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+.reveal-2 { animation: fadeUpIn 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both; }
+.reveal-3 { animation: fadeUpIn 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both; }
+.reveal-4 { animation: fadeUpIn 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.46s both; }
+.reveal-5 { animation: fadeUpIn 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.60s both; }
+
+/* Ajustes responsivos finos para pantallas muy bajas o móviles estrechos */
+@media (max-width: 480px) {
+    .brand-title {
+        letter-spacing: 0.08em;
+        padding-left: 0.08em;
+    }
+    .slogan-secondary {
+        letter-spacing: 0.16em;
+    }
+}
+
+@media (max-height: 620px) {
+    .logo-float-wrapper {
+        width: 8rem;
+        height: 6.8rem;
+    }
+    .logo-parallax-stage {
+        margin-bottom: 0.65rem;
+    }
+    .luminous-divider {
+        margin: 0.65rem auto;
+    }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030816">
+<title>Mi tienda — LIBREX</title>
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Compartidos con el resto de LIBREX (no se modifican) -->
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/animaciones.css">
+<link rel="stylesheet" href="../css/dinamica.css">
+<!-- Solo de este módulo -->
+<link rel="stylesheet" href="../css/mi-tienda.css">
+<link rel="stylesheet" href="../css/accesibilidad.css">
+<script src="../js/preferencias.js"></script>
+</head>
+<body>
+<div class="bg-cosmos"></div><div class="tech-grid"></div>
+<div class="volumetric-lights"><div class="halo-primary"></div><div class="halo-secondary"></div></div>
+<div class="vignette-overlay"></div><canvas id="nexusCanvas"></canvas>
+<div class="cursor-spotlight" id="cursorSpotlight"></div>
+<div class="page-curtain" id="pageCurtain"></div>
+
+<main class="tnd-app" id="tndApp">
+  <div class="tnd-volver"><button type="button" class="tnd-btn" id="tndVolver">&larr; Volver al inicio</button></div>
+  <div class="tnd-publica-barra" id="tndBarra" hidden>
+    <span>Así ven tu tienda los demás usuarios</span>
+    <button type="button" class="tnd-btn tnd-prim" data-a="salir-publico">Volver al panel</button>
+  </div>
+  <header class="tnd-cabecera" id="tndCabecera"></header>
+  <section class="tnd-stats" id="tndStats" aria-label="Indicadores"></section>
+  <nav class="tnd-tabs" id="tndTabs" role="tablist" aria-label="Secciones de Mi tienda"></nav>
+  <section class="tnd-vista" id="tndVista" aria-live="polite"></section>
+</main>
+
+<div class="tnd-modal" id="tndModal" hidden>
+  <div class="tnd-dialogo" role="dialog" aria-modal="true" aria-labelledby="tndModalT">
+    <h3 id="tndModalT"></h3><p id="tndModalP"></p>
+    <textarea id="tndMotivo" rows="3" maxlength="200" placeholder="Motivo (obligatorio)" hidden></textarea>
+    <p class="tnd-err" id="tndModalE"></p>
+    <div class="tnd-modal-pie"><button type="button" class="tnd-btn" id="tndNo">Volver</button><button type="button" class="tnd-btn tnd-prim" id="tndSi"></button></div>
+  </div>
+</div>
+<div class="tnd-toast" id="tndToast" role="status"></div>
+
+<script src="../js/fondo-red.js"></script>
+<script src="../js/mi-tienda.js"></script>
+</body>
+</html>

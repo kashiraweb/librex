@@ -1,0 +1,62 @@
+/* LIBREX — capas dinámicas: foco de luz, frases rotativas, transición de salida */
+
+.cursor-spotlight {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle 260px at var(--mx, 50%) var(--my, 50%), rgba(0, 229, 255, 0.10), transparent 70%);
+    transition: opacity 0.6s ease;
+}
+.cursor-spotlight.is-active { opacity: 1; }
+
+/* Frase secundaria rotativa */
+.slogan-rotator {
+    position: relative;
+    display: grid;
+    min-height: 1.4em;
+}
+.slogan-rotator .slogan-secondary {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(3px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
+}
+.slogan-rotator .slogan-secondary.is-current {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* Botón magnético: el desplazamiento lo calcula JS con variables */
+.cta-wrapper {
+    transform: translate3d(var(--btn-x, 0px), var(--btn-y, 0px), 0);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Estado de carga del botón al sincronizar */
+.btn-nexo.is-syncing { pointer-events: none; border-color: rgba(0, 229, 255, 0.95); }
+.btn-nexo.is-syncing .btn-icon { animation: spinNode 1s linear infinite; }
+@keyframes spinNode { to { transform: rotate(360deg); } }
+
+/* Cortina de transición hacia la siguiente pantalla */
+.page-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--cx, 50%) var(--cy, 80%), #0066FF 0%, var(--navy-deepest) 60%);
+    clip-path: circle(0% at var(--cx, 50%) var(--cy, 80%));
+    transition: clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.page-curtain.is-closing { clip-path: circle(150% at var(--cx, 50%) var(--cy, 80%)); }
+
+/* Pausa las animaciones infinitas cuando la pestaña no está visible */
+.is-paused *, .is-paused *::before, .is-paused *::after { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+@media (hover: none) { .cursor-spotlight { display: none; } }

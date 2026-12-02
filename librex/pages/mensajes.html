@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#030816">
+    <title>Mensajes — LIBREX</title>
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/animaciones.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/mensajes.css">
+    <link rel="stylesheet" href="../css/accesibilidad.css">
+    <script src="../js/preferencias.js"></script>
+</head>
+<body>
+
+    <!-- Fondo compartido con el resto de LIBREX -->
+    <div id="cursorSpotlight" class="cursor-spotlight"></div>
+    <div class="bg-cosmos"></div>
+    <div class="tech-grid"></div>
+    <div class="volumetric-lights"><div class="halo-primary"></div><div class="halo-secondary"></div></div>
+    <canvas id="nexusCanvas"></canvas>
+    <div class="vignette-overlay"></div>
+
+    <!-- Al integrarlo con el menú lateral, este <main> pasa a ser el contenido de la sección.
+         Mientras tanto ocupa toda la pantalla (variable --msg-izq reserva el ancho del menú). -->
+    <main id="msgApp" class="msg-app" data-vista="lista" aria-label="Mensajes de LIBREX">
+
+        <!-- ENCABEZADO -->
+        <header class="msg-top">
+            <div class="msg-top-text">
+                <h1 class="msg-title form-title">Mensajes</h1>
+                <p class="msg-desc form-subtitle">Mantén el contacto directo con compradores y vendedores de LIBREX.</p>
+            </div>
+            <div class="msg-top-actions">
+                <a href="inicio.html" id="btnInicio" class="icon-btn" data-ico="volver" aria-label="Volver al inicio" title="Volver al inicio"></a>
+                <span id="totalNoLeidos" class="unread-pill" hidden></span>
+                <button type="button" id="btnNuevoTop" class="btn-auth-submit btn-inline" data-ico="plus"><span>Nuevo mensaje</span></button>
+            </div>
+        </header>
+
+        <div id="msgShell" class="msg-shell auth-card">
+
+            <!-- PANEL IZQUIERDO: CONVERSACIONES -->
+            <aside id="panelLista" class="panel-lista" aria-label="Lista de conversaciones">
+                <div class="lista-head">
+                    <div>
+                        <h2 class="lista-title">Conversaciones</h2>
+                        <p id="listaSub" class="lista-sub">Sin mensajes pendientes</p>
+                    </div>
+                    <button type="button" id="btnNuevoLista" class="icon-btn" data-ico="plus" aria-label="Iniciar conversación" title="Nuevo mensaje"></button>
+                </div>
+
+                <label class="buscador field-group" for="buscarConv">
+                    <span class="buscador-ico field-icon-left" data-ico="buscar"></span>
+                    <input id="buscarConv" class="nexo-input" type="search" placeholder="Buscar conversación..." autocomplete="off" spellcheck="false">
+                </label>
+
+                <div class="filtros auth-mode-tabs" role="tablist" aria-label="Filtrar conversaciones" data-filtro-activo="0">
+                    <span class="tab-indicator" aria-hidden="true"></span>
+                    <button type="button" class="chip tab-btn is-active" data-filtro="todas" role="tab" aria-selected="true">Todas</button>
+                    <button type="button" class="chip tab-btn" data-filtro="noleidas" role="tab" aria-selected="false">No leídas <b id="chipNoLeidas" hidden></b></button>
+                    <button type="button" class="chip tab-btn" data-filtro="archivadas" role="tab" aria-selected="false">Archivadas</button>
+                </div>
+
+                <div id="listaConv" class="lista-conv" role="list"></div>
+            </aside>
+
+            <!-- PANEL DERECHO: CHAT -->
+            <section id="panelChat" class="panel-chat" aria-label="Conversación">
+
+                <!-- Estado: sin conversación seleccionada / sin conversaciones -->
+                <div id="chatVacio" class="chat-vacio"></div>
+
+                <!-- Chat activo -->
+                <div id="chatActivo" class="chat-activo" hidden>
+                    <header class="chat-head">
+                        <button type="button" id="btnVolver" class="icon-btn solo-movil" data-ico="volver" aria-label="Volver a la lista"></button>
+                        <div id="chatAvatar"></div>
+                        <div class="chat-head-text">
+                            <h3 id="chatNombre" class="chat-nombre"></h3>
+                            <p id="chatSub" class="chat-sub"></p>
+                        </div>
+                        <div class="chat-head-actions">
+                            <button type="button" id="btnInfo" class="icon-btn" data-ico="info" aria-label="Información de la conversación" title="Información"></button>
+                            <button type="button" id="btnMenu" class="icon-btn" data-ico="puntos" aria-label="Opciones de la conversación" aria-haspopup="menu" aria-expanded="false" title="Opciones"></button>
+                        </div>
+                        <div id="menuConv" class="menu-conv" role="menu" hidden></div>
+                    </header>
+
+                    <div id="chatProducto" class="chat-producto" hidden></div>
+
+                    <div id="chatMensajes" class="chat-mensajes" aria-live="polite"></div>
+
+                    <div id="chatError" class="chat-error" role="alert" hidden></div>
+
+                    <form id="composer" class="composer" autocomplete="off">
+                        <div id="composerBloqueado" class="composer-bloqueado" hidden></div>
+                        <div id="composerCampos" class="composer-campos">
+                            <button type="button" id="btnAdjuntar" class="icon-btn" data-ico="clip" aria-label="Adjuntar archivo" title="Adjuntar (próximamente)" disabled></button>
+                            <textarea id="composerTexto" class="nexo-input" rows="1" placeholder="Escribe un mensaje..." aria-label="Escribe un mensaje" maxlength="2000"></textarea>
+                            <button type="submit" id="btnEnviar" class="btn-enviar btn-auth-submit" aria-label="Enviar mensaje" disabled><span class="env-ico" data-ico="enviar"></span><span class="env-spin" aria-hidden="true"></span></button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- PANEL DE INFORMACIÓN -->
+            <aside id="panelInfo" class="panel-info" aria-label="Información de la conversación" aria-hidden="true">
+                <div class="info-head">
+                    <h3>Información</h3>
+                    <button type="button" id="btnCerrarInfo" class="icon-btn" data-ico="cerrar" aria-label="Cerrar información"></button>
+                </div>
+                <div id="infoCuerpo" class="info-cuerpo"></div>
+            </aside>
+            <div id="infoVelo" class="info-velo" hidden></div>
+        </div>
+    </main>
+
+    <!-- Ventanas (nuevo mensaje, reporte, confirmación) -->
+    <div id="modalRaiz" class="modal-raiz" hidden></div>
+    <div id="msgToast" class="auth-toast msg-toast" role="status" aria-live="polite"></div>
+
+    <!-- Cortina de transición (idéntica a la de auth) -->
+    <div id="pageCurtain" class="page-curtain is-closing" aria-hidden="true"></div>
+
+    <script src="../js/mercado-datos.js"></script>
+    <script src="../js/fondo-red-auth.js"></script>
+    <script src="../js/mensajes.js"></script>
+</body>
+</html>

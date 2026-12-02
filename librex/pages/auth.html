@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#030816">
+    <title>Acceso — LIBREX</title>
+
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/accesibilidad.css">
+    <script src="../js/preferencias.js"></script>
+</head>
+<body>
+
+    <!-- Fondo atmosférico, cuadrícula, luces y red de nodos (compartido con la portada) -->
+    <div class="bg-cosmos"></div>
+    <div class="tech-grid"></div>
+    <div class="volumetric-lights">
+        <div class="halo-primary"></div>
+        <div class="halo-secondary"></div>
+    </div>
+    <canvas id="nexusCanvas"></canvas>
+    <div id="cursorSpotlight" class="cursor-spotlight"></div>
+    <div class="vignette-overlay"></div>
+
+    <!-- Burbujas flotantes de actividad comercial -->
+    <div id="floatingActivityLayer" class="floating-activity-layer" aria-hidden="true">
+        
+        <!-- Lateral Izquierdo -->
+        <div style="--i:0" class="bubble-anchor pos-b1 depth-near" data-parallax="18">
+            <div class="commerce-bubble chat-style">
+                <span class="bubble-pulse-dot"></span>
+                <svg class="bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                </svg>
+                <span>¿Sigue disponible?</span>
+                <span class="bubble-filament"></span>
+            </div>
+        </div>
+
+        <div style="--i:1" class="bubble-anchor pos-b2 depth-mid" data-parallax="11">
+            <div class="commerce-bubble">
+                <svg class="bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                </svg>
+                <span>Producto publicado.</span>
+            </div>
+        </div>
+
+        <div style="--i:2" class="bubble-anchor pos-b3 depth-near" data-parallax="22">
+            <div class="commerce-bubble chat-style">
+                <svg class="bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+                <span>¿Realizas entregas?</span>
+                <span class="bubble-filament"></span>
+            </div>
+        </div>
+
+        <div style="--i:3" class="bubble-anchor pos-b4 depth-far" data-parallax="8">
+            <div class="commerce-bubble">
+                <span class="bubble-pulse-dot"></span>
+                <span>Conectando oportunidades.</span>
+            </div>
+        </div>
+
+        <!-- Lateral Derecho -->
+        <div style="--i:4" class="bubble-anchor pos-b5 depth-near" data-parallax="-18">
+            <div class="commerce-bubble chat-style-right">
+                <span class="bubble-filament left-dir"></span>
+                <svg class="bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span>Quiero comprarlo.</span>
+                <span class="bubble-pulse-dot"></span>
+            </div>
+        </div>
+
+        <div style="--i:5" class="bubble-anchor pos-b6 depth-mid" data-parallax="-12">
+            <div class="commerce-bubble">
+                <svg class="bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"/>
+                </svg>
+                <span>Nuevo emprendimiento.</span>
+            </div>
+        </div>
+
+        <div style="--i:6" class="bubble-anchor pos-b7 depth-near" data-parallax="-20">
+            <div class="commerce-bubble chat-style-right">
+                <span class="bubble-filament left-dir"></span>
+                <svg class="bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span>Compra y vende cerca de ti.</span>
+            </div>
+        </div>
+
+        <div style="--i:7" class="bubble-anchor pos-b8 depth-far" data-parallax="-9">
+            <div class="commerce-bubble">
+                <span class="bubble-pulse-dot"></span>
+                <span>Comunidad activa en línea</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Inicio de sesión y registro -->
+        <main id="authView" class="auth-stage" aria-label="Inicio de sesión y registro en LIBREX">
+
+        <!-- Botón discreto para regresar a portada -->
+        <a id="backBtn" class="back-welcome-btn" href="../index.html" aria-label="Volver a la portada">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
+            </svg>
+            <span>Portada</span>
+        </a>
+
+        <!-- Tarjeta Principal Glassmorphism -->
+        <div id="cardTilt" class="card-tilt">
+        <div class="auth-card reveal-card">
+
+            <!-- Identidad compacta de LIBREX -->
+            <div class="card-brand-header">
+                <div class="card-logo-box">
+                    <svg viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                        <defs>
+                            <linearGradient id="cardNexoOuter" x1="25" y1="155" x2="195" y2="25" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#0052FF"/>
+                                <stop offset="50%" stop-color="#00A3FF"/>
+                                <stop offset="100%" stop-color="#80F3FF"/>
+                            </linearGradient>
+                            <linearGradient id="cardNexoInner" x1="35" y1="145" x2="185" y2="35" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#0077FF"/>
+                                <stop offset="55%" stop-color="#00E5FF"/>
+                                <stop offset="100%" stop-color="#FFFFFF"/>
+                            </linearGradient>
+                        </defs>
+                        <path pathLength="1" class="logo-draw" d="M44 30 L70 30 L110 75 L150 30 L176 30 L123 90 L176 150 L150 150 L110 105 L70 150 L44 150 L97 90 Z"
+                              fill="rgba(0, 102, 255, 0.18)"
+                              stroke="url(#cardNexoOuter)"
+                              stroke-width="3.2"
+                              stroke-linejoin="round"/>
+                        <path pathLength="1" class="logo-draw d2" d="M62 144 L158 36"
+                              stroke="url(#cardNexoInner)"
+                              stroke-width="3"
+                              stroke-linecap="round"/>
+                        <path pathLength="1" class="logo-draw d2" d="M62 36 L158 144"
+                              stroke="url(#cardNexoOuter)"
+                              stroke-width="2"
+                              stroke-linecap="round"/>
+                        <circle class="logo-pop" style="--d:1.4s" cx="62" cy="36" r="4.5" fill="#FFFFFF"/>
+                        <circle class="logo-pop" style="--d:1.5s" cx="158" cy="36" r="4.5" fill="#00E5FF"/>
+                        <circle class="logo-pop" style="--d:1.6s" cx="62" cy="144" r="4.5" fill="#00E5FF"/>
+                        <circle class="logo-pop" style="--d:1.7s" cx="158" cy="144" r="4.5" fill="#FFFFFF"/>
+                        <circle class="logo-pop" style="--d:1.8s" cx="110" cy="90" r="5" fill="#FFFFFF"/>
+                    </svg>
+                </div>
+                <div class="card-wordmark">
+                    <span class="nexo">LIBRE</span><span class="market">X</span>
+                </div>
+            </div>
+
+            <!-- Pestañas deslizantes de alternancia rápida -->
+            <div id="authModeTabs" class="auth-mode-tabs" data-mode="login" role="tablist">
+                <div class="tab-indicator"></div>
+                <button type="button" id="tabLoginBtn" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="loginPanel">Iniciar sesión</button>
+                <button type="button" id="tabRegisterBtn" class="tab-btn" role="tab" aria-selected="false" aria-controls="registerPanel" tabindex="-1">Registrarse</button>
+            </div>
+
+            <!-- Contenedor de formularios con transición suave -->
+            <div id="formsViewport" class="forms-viewport">
+
+                <!-- FORMULARIO 1: INICIO DE SESIÓN -->
+                <div id="loginPanel" class="auth-form-panel is-active" role="tabpanel" aria-labelledby="tabLoginBtn">
+                    <div class="form-heading">
+                        <h2 class="form-title">Bienvenido de nuevo</h2>
+                        <p class="form-subtitle">Conecta con nuevas oportunidades.</p>
+                    </div>
+
+                    <form id="loginForm" novalidate>
+                        <div class="input-stack">
+                            <!-- Campo Usuario -->
+                            <div class="field-wrap">
+                            <div class="field-group">
+                                <svg class="field-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/>
+                                </svg>
+                                <input type="text" id="loginUsername" class="nexo-input" maxlength="20" autocapitalize="none" spellcheck="false" aria-describedby="loginUsernameErr" placeholder="Nombre de usuario" autocomplete="username" required>
+                            </div>
+                            <p class="field-error" id="loginUsernameErr" role="alert"></p>
+                        </div>
+
+                            <!-- Campo Contraseña -->
+                            <div class="field-wrap">
+                            <div class="field-group">
+                                <svg class="field-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/>
+                                </svg>
+                                <input type="password" id="loginPassword" class="nexo-input" aria-describedby="loginPasswordErr" placeholder="Contraseña" autocomplete="current-password" required>
+                                <button type="button" class="toggle-pass-btn" data-target="loginPassword" aria-label="Mostrar u ocultar contraseña">
+                                    <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                                    </svg>
+                                    <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="field-error" id="loginPasswordErr" role="alert"></p>
+                        </div>
+                        </div>
+
+                        <button type="submit" class="btn-auth-submit"><span class="btn-spinner" aria-hidden="true"></span><span class="btn-label">Iniciar sesión</span></button>
+                    </form>
+
+                    <div class="auth-switch-footer">
+                        <span>¿Aún no tienes una cuenta?</span>
+                        <button type="button" id="goToRegisterLink" class="auth-switch-link">Regístrate</button>
+                    </div>
+                </div>
+
+                <!-- FORMULARIO 2: CREAR CUENTA (REGISTRO) -->
+                <div id="registerPanel" class="auth-form-panel is-inactive" role="tabpanel" aria-labelledby="tabRegisterBtn" inert>
+                    <div class="form-heading">
+                        <h2 class="form-title">Crear cuenta</h2>
+                        <p class="form-subtitle">Únete a la red de comercio comunitario.</p>
+                    </div>
+
+                    <form id="registerForm" novalidate>
+                        <div class="input-stack">
+                            <!-- Campo Nombre de Usuario -->
+                            <div class="field-wrap">
+                            <div class="field-group">
+                                <svg class="field-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/>
+                                </svg>
+                                <input type="text" id="regUsername" class="nexo-input" maxlength="20" autocapitalize="none" spellcheck="false" aria-describedby="regUsernameErr" placeholder="Nombre de usuario" autocomplete="username" required>
+                            </div>
+                            <p class="field-error" id="regUsernameErr" role="alert"></p>
+                        </div>
+
+                            <!-- Campo Contraseña -->
+                            <div class="field-wrap">
+                            <div class="field-group">
+                                <svg class="field-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/>
+                                </svg>
+                                <input type="password" id="regPassword" class="nexo-input" aria-describedby="regPasswordErr" placeholder="Contraseña" autocomplete="new-password" required>
+                                <button type="button" class="toggle-pass-btn" data-target="regPassword" aria-label="Mostrar u ocultar contraseña">
+                                    <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                                    </svg>
+                                    <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="field-error" id="regPasswordErr" role="alert"></p>
+                        </div>
+
+                            <div id="strengthMeter" class="strength-meter" data-level="0" aria-live="polite"><span></span><span></span><span></span><span></span><em id="strengthLabel"></em></div>
+
+                            <!-- Campo Confirmar Contraseña -->
+                            <div class="field-wrap">
+                            <div class="field-group">
+                                <svg class="field-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/>
+                                </svg>
+                                <input type="password" id="regConfirmPassword" class="nexo-input" aria-describedby="regConfirmPasswordErr" placeholder="Confirmar contraseña" autocomplete="new-password" required>
+                                <button type="button" class="toggle-pass-btn" data-target="regConfirmPassword" aria-label="Mostrar u ocultar confirmación de contraseña">
+                                    <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                                    </svg>
+                                    <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="field-error" id="regConfirmPasswordErr" role="alert"></p>
+                        </div>
+                        </div>
+
+                        <button type="submit" class="btn-auth-submit"><span class="btn-spinner" aria-hidden="true"></span><span class="btn-label">Registrarse</span></button>
+                    </form>
+
+                    <div class="auth-switch-footer">
+                        <span>¿Ya tienes una cuenta?</span>
+                        <button type="button" id="goToLoginLink" class="auth-switch-link">Inicia sesión</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Mensaje elegante de estado dentro de la tarjeta -->
+            <div id="authToast" class="auth-toast" data-type="info" role="status" aria-live="polite">
+                <span class="bubble-pulse-dot"></span>
+                <span id="authToastText">Conectando nodo seguro...</span>
+            </div>
+
+        </div>
+        </div>
+
+    </main>
+
+    <!-- Cortina de transición (se abre al entrar y se cierra al salir) -->
+    <div id="pageCurtain" class="page-curtain is-closing" aria-hidden="true"></div>
+
+    <script src="../js/fondo-red-auth.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>

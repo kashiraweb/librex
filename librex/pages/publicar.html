@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#030816">
+    <title>Publicar producto — LIBREX</title>
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/dinamica.css">
+    <link rel="stylesheet" href="../css/publicar.css">
+    <link rel="stylesheet" href="../css/accesibilidad.css">
+    <script src="../js/preferencias.js"></script>
+</head>
+<body>
+    <div class="bg-cosmos"></div>
+    <div class="tech-grid"></div>
+    <div class="volumetric-lights"><div class="halo-primary"></div><div class="halo-secondary"></div></div>
+    <div class="vignette-overlay"></div>
+    <canvas id="nexusCanvas"></canvas>
+    <div class="cursor-spotlight" id="cursorSpotlight"></div>
+    <div class="page-curtain" id="pageCurtain"></div>
+
+    <main class="pub" id="pub" hidden>
+        <a class="pub-back" id="volver" href="#">← Volver al inicio</a>
+        <span class="pub-demo">Modo local · en este navegador</span>
+
+        <!-- A. ENCABEZADO -->
+        <header class="pub-head">
+            <div>
+                <p class="pub-eyebrow">CENTRO DE PUBLICACIÓN · LIBREX</p>
+                <h1>Publica tu <span>producto</span></h1>
+                <p class="pub-lead">Dale visibilidad a tus productos y conecta directamente con personas interesadas en ellos.</p>
+                <p class="pub-note">Completa los datos de tu producto y prepáralo para aparecer en Mercado.</p>
+            </div>
+            <svg class="pub-art" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+                <rect x="14" y="22" width="70" height="58" rx="10" fill="rgba(6,18,45,.8)" stroke="#0066FF" stroke-width="1.6"/>
+                <rect x="26" y="12" width="70" height="58" rx="10" fill="rgba(6,18,45,.9)" stroke="#00B8FF" stroke-width="1.6"/>
+                <rect x="38" y="4" width="70" height="58" rx="10" fill="#06122d" stroke="#00E5FF" stroke-width="1.8"/>
+                <circle cx="73" cy="31" r="12" stroke="#80F3FF" stroke-width="2"/>
+                <path d="M73 25v12M67 31h12" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="98" cy="14" r="2.4" fill="#00E5FF"/><circle cx="50" cy="52" r="1.8" fill="#80F3FF"/>
+            </svg>
+        </header>
+
+        <div id="borradores" class="pub-drafts" hidden></div>
+
+        <!-- B. PROGRESO -->
+        <nav class="pub-steps" id="pasos" aria-label="Etapas de publicación"></nav>
+        <p class="pub-steps-now" id="pasoActual" aria-live="polite"></p>
+
+        <div class="pub-studio" id="estudio" data-etapa="1">
+            <section class="pub-panel" aria-live="off">
+                <form id="form" novalidate>
+
+                    <!-- ETAPA 1 -->
+                    <section class="pub-stage" data-etapa="1" aria-labelledby="t1">
+                        <h2 id="t1" tabindex="-1">Primero, muestra tu producto.</h2>
+                        <p class="pub-sub">Las fotografías ayudan a los compradores a conocer mejor lo que estás ofreciendo.</p>
+                        <div class="pub-drop" id="zona" tabindex="0" role="button" aria-label="Seleccionar fotografías">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                            <strong>Arrastra tus fotografías aquí</strong>
+                            <span>O selecciona imágenes desde tu dispositivo</span>
+                            <button type="button" class="btn btn-ghost" id="selFotos">Seleccionar fotografías</button>
+                            <small id="reglasFotos">JPG, PNG o WEBP.</small>
+                            <input type="file" id="archivo" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple hidden>
+                        </div>
+                        <ul class="pub-msgs" id="msgsFotos" role="alert"></ul>
+                        <p class="pub-err" data-err="fotos"></p>
+                        <div id="fotosVacio" class="pub-empty">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                            <p>Tu producto merece una buena presentación</p>
+                        </div>
+                        <ul class="pub-photos" id="fotos"></ul>
+                        <input type="file" id="archivoReemplazo" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+                    </section>
+
+                    <!-- ETAPA 2 -->
+                    <section class="pub-stage" data-etapa="2" aria-labelledby="t2" hidden>
+                        <h2 id="t2" tabindex="-1">Cuéntanos sobre tu producto.</h2>
+                        <p class="pub-sub">Proporciona la información necesaria para que los compradores conozcan lo que ofreces.</p>
+                        <div class="pub-field" data-campo="nombre">
+                            <label for="f-nombre">Nombre del producto <b>*</b></label>
+                            <input id="f-nombre" type="text" maxlength="100" placeholder="Ej. Laptop Lenovo ThinkPad" autocomplete="off">
+                            <div class="pub-foot"><p class="pub-err" data-err="nombre"></p><span class="pub-count" id="c-nombre">0/100</span></div>
+                        </div>
+                        <div class="pub-field" data-campo="descripcion">
+                            <label for="f-descripcion">Descripción del producto <b>*</b></label>
+                            <textarea id="f-descripcion" rows="6" maxlength="2000" placeholder="Describe las características, condiciones y detalles importantes de tu producto..."></textarea>
+                            <div class="pub-foot"><p class="pub-err" data-err="descripcion"></p><span class="pub-count" id="c-descripcion">0/2000</span></div>
+                        </div>
+                        <div class="pub-two">
+                            <div class="pub-field"><label for="f-marca">Marca</label><input id="f-marca" type="text" maxlength="50" placeholder="Ej. Samsung, HP, Lenovo..." autocomplete="off"></div>
+                            <div class="pub-field"><label for="f-modelo">Modelo</label><input id="f-modelo" type="text" maxlength="50" placeholder="Introduce el modelo del producto" autocomplete="off"></div>
+                        </div>
+                        <div class="pub-cars">
+                            <h3>Características adicionales</h3>
+                            <p class="pub-hint" id="carsAyuda">Añade solo lo que aplique a tu producto: color, tamaño, capacidad, material, dimensiones…</p>
+                            <div class="pub-chips" id="sugeridas"></div>
+                            <div id="cars"></div>
+                            <p class="pub-err" data-err="caracteristicas"></p>
+                            <button type="button" class="btn btn-ghost btn-sm" id="addCar">+ Añadir característica</button>
+                        </div>
+                    </section>
+
+                    <!-- ETAPA 3 -->
+                    <section class="pub-stage" data-etapa="3" aria-labelledby="t3" hidden>
+                        <h2 id="t3" tabindex="-1">Organiza tu producto.</h2>
+                        <p class="pub-sub">Selecciona dónde debe aparecer tu publicación dentro del catálogo de LIBREX.</p>
+                        <div class="pub-two">
+                            <div class="pub-field" data-campo="categoria">
+                                <label for="f-categoria">Categoría <b>*</b></label>
+                                <select id="f-categoria"></select>
+                                <p class="pub-err" data-err="categoria"></p>
+                            </div>
+                            <div class="pub-field" data-campo="subcategoria">
+                                <label for="f-subcategoria">Subcategoría <b id="subReq">*</b></label>
+                                <select id="f-subcategoria" disabled></select>
+                                <p class="pub-err" data-err="subcategoria"></p>
+                            </div>
+                        </div>
+                        <fieldset class="pub-field" data-campo="condicion">
+                            <legend>Condición del producto <b>*</b></legend>
+                            <div class="pub-cards4" id="condiciones"></div>
+                            <p class="pub-hint">Elige la condición real: los compradores confían en vendedores honestos.</p>
+                            <p class="pub-err" data-err="condicion"></p>
+                        </fieldset>
+                        <fieldset class="pub-field">
+                            <legend>Disponibilidad</legend>
+                            <div class="pub-seg" id="dispo">
+                                <label><input type="radio" name="disponibilidad" value="disponible" checked><span>Disponible</span></label>
+                                <label><input type="radio" name="disponibilidad" value="no_disponible"><span>No disponible</span></label>
+                            </div>
+                            <p class="pub-hint" id="dispoAviso">Los productos no disponibles no aparecen en Mercado.</p>
+                        </fieldset>
+                    </section>
+
+                    <!-- ETAPA 4 -->
+                    <section class="pub-stage" data-etapa="4" aria-labelledby="t4" hidden>
+                        <h2 id="t4" tabindex="-1">Establece el precio y la ubicación.</h2>
+                        <p class="pub-sub">Indica cuánto cuesta tu producto y dónde pueden encontrarte los interesados.</p>
+                        <div class="pub-two">
+                            <div class="pub-field" data-campo="precio">
+                                <label for="f-precio">Precio de venta <b>*</b></label>
+                                <div class="pub-money"><span>Bs</span><input id="f-precio" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
+                                <p class="pub-hint">Usa coma o punto para los decimales (máximo dos).</p>
+                                <p class="pub-err" data-err="precio"></p>
+                            </div>
+                            <fieldset class="pub-field">
+                                <legend>Tipo de precio</legend>
+                                <div class="pub-seg">
+                                    <label><input type="radio" name="tipoPrecio" value="fijo" checked><span>Precio fijo</span></label>
+                                    <label><input type="radio" name="tipoPrecio" value="negociable"><span>Precio negociable</span></label>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="pub-offer">
+                            <label class="pub-switch"><input type="checkbox" id="f-oferta"><i></i><span>¿Este producto tiene una oferta?</span></label>
+                            <div id="bloqueOferta" hidden>
+                                <div class="pub-field" data-campo="precioAnt">
+                                    <label for="f-precioAnt">Precio anterior</label>
+                                    <div class="pub-money"><span>Bs</span><input id="f-precioAnt" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
+                                    <p class="pub-err" data-err="precioAnt"></p>
+                                </div>
+                                <p class="pub-disc" id="descCalc" hidden></p>
+                            </div>
+                        </div>
+                        <h3 class="pub-h3">¿Dónde se encuentra el producto?</h3>
+                        <div class="pub-two">
+                            <div class="pub-field" data-campo="departamento">
+                                <label for="f-departamento">Departamento <b>*</b></label>
+                                <select id="f-departamento"></select>
+                                <p class="pub-err" data-err="departamento"></p>
+                            </div>
+                            <div class="pub-field" data-campo="ciudad">
+                                <label for="f-ciudad">Ciudad o municipio <b>*</b></label>
+                                <input id="f-ciudad" type="text" list="listaCiudades" maxlength="60" placeholder="Selecciona o escribe tu ciudad" autocomplete="off">
+                                <datalist id="listaCiudades"></datalist>
+                                <p class="pub-err" data-err="ciudad"></p>
+                            </div>
+                        </div>
+                        <div class="pub-field"><label for="f-zona">Zona o localidad (opcional)</label><input id="f-zona" type="text" maxlength="60" placeholder="Ej. Zona Norte" autocomplete="off"></div>
+                        <p class="pub-hint pub-priv">Mostramos solo la ubicación general. Nunca publicamos tu dirección exacta.</p>
+                    </section>
+
+                    <!-- ETAPA 5 -->
+                    <section class="pub-stage" data-etapa="5" aria-labelledby="t5" hidden>
+                        <h2 id="t5" tabindex="-1">Tu producto está casi listo.</h2>
+                        <p class="pub-sub">Revisa cómo aparecerá tu publicación antes de compartirla con la comunidad de LIBREX.</p>
+                        <div class="pub-final">
+                            <div id="prevGrande"></div>
+                            <div class="pub-check"><h3>Lista de revisión</h3><ul id="lista"></ul></div>
+                        </div>
+                    </section>
+                </form>
+
+                <footer class="pub-nav">
+                    <p class="pub-falta" id="falta" aria-live="polite"></p>
+                    <div class="pub-btns">
+                        <button type="button" class="btn btn-ghost" id="btnAnt">Anterior</button>
+                        <span class="pub-spacer"></span>
+                        <button type="button" class="btn btn-ghost" id="btnBorrador">Guardar borrador</button>
+                        <button type="button" class="btn btn-primary" id="btnSig">Continuar</button>
+                        <button type="button" class="btn btn-primary btn-publish" id="btnPub" hidden>Publicar producto</button>
+                    </div>
+                </footer>
+            </section>
+
+            <aside class="pub-live" id="vivo" aria-label="Vista en vivo">
+                <h3>Vista en vivo</h3>
+                <div id="vivoCard"></div>
+                <div class="pub-meter"><div><span id="medTxt">0 de 8 completado</span></div><i><b id="medBar"></b></i></div>
+            </aside>
+        </div>
+
+        <!-- CONFIRMACIÓN -->
+        <section class="pub-done" id="exito" hidden>
+            <svg class="pub-tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg>
+            <h2 tabindex="-1" id="tExito">¡Tu producto ya está publicado!</h2>
+            <p>Tu publicación se ha registrado correctamente en LIBREX y ya puede aparecer en Mercado.</p>
+            <div id="tarjetaExito"></div>
+            <div class="pub-btns pub-btns-c">
+                <button type="button" class="btn btn-primary" id="verPub">Ver mi publicación</button>
+                <button type="button" class="btn btn-ghost" id="otro">Publicar otro producto</button>
+                <button type="button" class="btn btn-ghost" id="irMercado">Ir a Mercado</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="avisos" class="pub-toasts" aria-live="polite"></div>
+
+    <script src="../js/fondo-red.js"></script>
+    <script src="../js/publicar.js"></script>
+</body>
+</html>

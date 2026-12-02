@@ -1,0 +1,23 @@
+/* LIBREX — accesibilidad global: tamaño de texto, contraste, movimiento reducido y efectos. Cargar en todas las pantallas */
+html[data-cfg-texto="pequeno"] { font-size: 87.5%; }
+html[data-cfg-texto="grande"] { font-size: 112.5%; }
+html[data-cfg-texto="muygrande"] { font-size: 125%; }
+
+html[data-cfg-contraste="alto"] { --text-muted: #FFFFFF; --cyan-soft: #C8FAFF; --cyan-glow: #5CF0FF; }
+html[data-cfg-contraste="alto"] .tech-grid,
+html[data-cfg-contraste="alto"] .halo-primary,
+html[data-cfg-contraste="alto"] .halo-secondary { opacity: 0.35; }
+html[data-cfg-contraste="alto"] [class*="cmp-"],
+html[data-cfg-contraste="alto"] [class*="cfg-"] { border-color: rgba(128, 243, 255, 0.8) !important; }
+html[data-cfg-contraste="alto"] :focus-visible { outline: 3px solid #FFFFFF !important; outline-offset: 3px; }
+
+html[data-cfg-movimiento="reducido"] *,
+html[data-cfg-movimiento="reducido"] *::before,
+html[data-cfg-movimiento="reducido"] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+html[data-cfg-movimiento="reducido"] #nexusCanvas,
+html[data-cfg-movimiento="reducido"] .cursor-spotlight { display: none; }
+
+html[data-cfg-efectos="no"] #nexusCanvas,
+html[data-cfg-efectos="no"] .cursor-spotlight,
+html[data-cfg-efectos="no"] .halo-primary,
+html[data-cfg-efectos="no"] .halo-secondary { display: none; }
